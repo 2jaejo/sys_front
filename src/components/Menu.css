@@ -1,0 +1,219 @@
+.menu-bar {
+  background: linear-gradient(180deg, #f0f0f0 0%, #e0e0e0 100%);
+  border-bottom: 2px solid #dfdfdf;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', 'Microsoft Sans Serif', sans-serif;
+  font-size: calc(12px + 2pt);
+  position: relative;
+  overflow: visible;
+  z-index: 100;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 32px;
+}
+
+.menu > .menu-item {
+  position: relative;
+  border: 1px solid transparent;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.menu > .menu-item:hover {
+  background: linear-gradient(180deg, #e3f1ff 0%, #cce5ff 100%);
+  border: 1px solid #b4c7e7;
+}
+
+.menu > .menu-item.active {
+  background: linear-gradient(180deg, #cce5ff 0%, #99c7e0 100%);
+  border: 1px solid #3d7ba8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.menu-item-content {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  color: #000;
+}
+
+.menu-item.disabled .menu-item-content {
+  color: #999;
+  cursor: not-allowed;
+}
+
+.menu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 2px;
+}
+
+.menu-label {
+  flex: 1;
+}
+
+.menu-button {
+  display: none;
+}
+
+/* Submenu styles */
+.submenu {
+  position: absolute;
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+  background: linear-gradient(180deg, #f0f0f0 0%, #e8e8e8 100%);
+  border: 1px solid #999;
+  border-top: 1px solid #dfdfdf;
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3), 2px 2px 2px rgba(0, 0, 0, 0.2);
+  min-width: 160px;
+  max-width: 300px;
+  z-index: 2000;
+  max-height: 90vh;
+  overflow-y: auto;
+  word-wrap: break-word;
+}
+
+.submenu-level-1 {
+  top: 32px;
+  left: 0;
+  right: auto;
+}
+
+.submenu-level-2 {
+  top: -2px;
+  left: 100%;
+  right: auto;
+  margin-left: 4px;
+  margin-right: auto;
+}
+
+.submenu-level-3 {
+  top: -2px;
+  left: 100%;
+  right: auto;
+  margin-left: 4px;
+  margin-right: auto;
+}
+
+.submenu > .menu-item {
+  position: relative;
+  padding: 4px 4px;
+  margin: 0 2px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  min-height: 22px;
+  cursor: pointer;
+  user-select: none;
+  color: #000;
+  transition: all 0.2s ease;
+}
+
+.submenu > .menu-item:hover:not(.disabled) {
+  background: linear-gradient(180deg, #3d7ba8 0%, #2d5c88 100%);
+  border: 1px solid #2d5c88;
+  color: #fff;
+}
+
+.submenu > .menu-item:hover:not(.disabled) .menu-item-content {
+  color: #fff;
+}
+
+.submenu > .menu-item.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.submenu > .menu-item .menu-item-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 2px 4px;
+  color: #000;
+}
+
+.submenu > .menu-item:hover:not(.disabled) .menu-item-content {
+  color: #fff;
+}
+
+.submenu-arrow {
+  margin-left: auto;
+  margin-right: 4px;
+  font-size: calc(9px + 2pt);
+  transition: transform 0.2s ease;
+}
+
+.submenu > .menu-item:hover:not(.disabled) .submenu-arrow {
+  color: #fff;
+}
+
+/* Nested submenu */
+.submenu .submenu {
+  position: absolute;
+}
+
+/* Separator line (optional) */
+.menu-separator {
+  height: 1px;
+  background: linear-gradient(90deg, #ccc 0%, transparent 100%);
+  margin: 2px 0;
+  border: none;
+}
+
+/* Windows 98 style */
+.windows-98 .menu-bar {
+  background: linear-gradient(180deg, #dfdfdf 0%, #c0c0c0 100%);
+  border-bottom: 2px outset #dfdfdf;
+  box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5) inset, 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.windows-98 .menu > .menu-item {
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.windows-98 .menu > .menu-item:hover {
+  background: linear-gradient(180deg, #000080 0%, #1084d7 100%);
+  border: 1px solid #dfdfdf;
+  color: #fff;
+}
+
+.windows-98 .menu > .menu-item:hover .menu-item-content {
+  color: #fff;
+}
+
+/* Keyboard focus */
+.menu-item:focus {
+  outline: 1px dotted #000;
+  outline-offset: -2px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .menu {
+    flex-wrap: wrap;
+  }
+
+  .submenu {
+    position: fixed;
+    left: 0;
+    top: auto;
+    bottom: auto;
+  }
+}

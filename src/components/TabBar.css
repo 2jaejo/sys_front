@@ -1,0 +1,224 @@
+.tabbar {
+  width: 100%;
+  height: 38px;
+  min-height: 38px;
+  background: var(--tabbar-bg);
+  border-bottom: 1px solid var(--border-light);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: stretch;
+  box-shadow: 0 8px 24px -24px var(--shadow);
+  /* Navbar 높이만큼 아래에서 시작 (Sidebar와 동일한 기준) */
+  margin-top: var(--navbar-height, 48px);
+  /* border-radius: 12px 12px 0 0; */
+  overflow: hidden;
+}
+
+.tabbar-fixed {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  padding: 4px;
+  border-right: 1px solid var(--border-light);
+}
+
+.tabbar-scroll {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: flex;
+  align-items: center;
+  box-sizing: content-box;
+}
+
+.tabs-container {
+  display: flex;
+  gap: 6px;
+  padding: 0 8px 0 6px;
+  align-items: center;
+  height: 100%;
+  width: max-content;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+  min-width: 100px;
+  max-width: 180px;
+  color: var(--text-secondary);
+  position: relative;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.tab:hover {
+  background: var(--accent-soft);
+  border-color: #a9c1ea;
+  opacity: 1;
+}
+
+.tab.active {
+  background: linear-gradient(180deg, #2f6fd6 0%, #1f57bd 100%);
+  border-color: #1c4c9f;
+  box-shadow: 0 10px 22px -16px var(--shadow);
+  color: #f7fbff;
+  font-weight: 600;
+  opacity: 1;
+}
+
+.tab.active::after {
+  display: none;
+}
+
+.tab.close-all-tab {
+  min-width: 42px;
+  max-width: 42px;
+  padding: 0.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.tab.close-all-tab:hover {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.tab.close-all-tab .tab-content {
+  justify-content: center;
+}
+
+.tab.close-all-tab .tab-icon {
+  font-size: calc(14px + 2pt);
+}
+
+.tab.close-all-tab.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.tab.close-all-tab.disabled .tab-icon {
+  filter: grayscale(100%);
+}
+
+.tab-content {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  font-size: calc(12px + 2pt);
+}
+
+.tab-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(12px + 2pt);
+  color: inherit;
+}
+
+.tab.minimized {
+  background: var(--surface-muted);
+  border-color: var(--border-light);
+  opacity: 0.7;
+}
+
+.tab.minimized .tab-title {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.tab-controls {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.tab-minimize {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-size: calc(10px + 2pt);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-right: 2px;
+}
+
+.tab-minimize:hover {
+  background: var(--accent-soft);
+  border-color: #a9c1ea;
+  color: var(--accent-strong);
+}
+
+.tab-minimize:active {
+  background: #c3d8fa;
+  border-color: #91afe2;
+}
+
+.tab-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-size: calc(12px + 2pt);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tab.active .tab-close,
+.tab.active .tab-minimize {
+  color: #f7fbff;
+  border-color: transparent;
+}
+
+.tab.active .tab-close:hover,
+.tab.active .tab-minimize:hover {
+  color: #f7fbff;
+}
+
+.tab-close:hover {
+  background: linear-gradient(180deg, #ffdce1 0%, #ffc2cc 100%);
+  border-color: #e8a3af;
+  color: #92263b;
+}
+
+.tab-close:active {
+  background: linear-gradient(180deg, #ffc6cf 0%, #ffadb9 100%);
+}
+

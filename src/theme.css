@@ -1,0 +1,72 @@
+:root {
+  --bg-primary: #eef3fb;
+  --bg-primary2: #e6edf8;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f5f8ff;
+  --surface-muted: #f1f5fd;
+
+  --text-primary: #142033;
+  --text-secondary: #4f6078;
+  --text-tertiary: #70809a;
+
+  --border-color: #c8d3e6;
+  --border-light: #c6cbd2;
+  --shadow: rgba(16, 34, 64, 0.14);
+
+  --accent-color: #2667d8;
+  --accent-soft: #dce8ff;
+  --accent-strong: #194dac;
+
+  --window-header-bg: linear-gradient(180deg, #2e6fd8 0%, #1e57bb 100%);
+  --window-header-text: #f8fbff;
+  --navbar-bg: linear-gradient(120deg, #f7faff 0%, #e9f0fb 100%);
+  --sidebar-bg: linear-gradient(180deg, #f7faff 0%, #edf3fd 100%);
+  --tabbar-bg: linear-gradient(180deg, #dce6f9 0%, #dce6f9 100%);
+  --button-bg: linear-gradient(180deg, #ffffff 0%, #eef3fc 100%);
+  --input-bg: rgba(255, 255, 255, 0.95);
+}
+
+:root[data-theme="dark"] {
+  --bg-primary: #0f1726;
+  --bg-primary2: #152136;
+  --bg-secondary: #18253b;
+  --bg-tertiary: #1f2f49;
+  --surface-muted: #1a2a43;
+
+  --text-primary: #ecf3ff;
+  --text-secondary: #bcc8dc;
+  --text-tertiary: #95a7c3;
+
+  --border-color: #2f4668;
+  --border-light: #243754;
+  --shadow: rgba(0, 0, 0, 0.35);
+
+  --accent-color: #67a0ff;
+  --accent-soft: #203961;
+  --accent-strong: #84b4ff;
+
+  --window-header-bg: linear-gradient(180deg, #2d63be 0%, #1e4b98 100%);
+  --window-header-text: #eef5ff;
+  --navbar-bg: linear-gradient(120deg, #16243a 0%, #1c2d47 100%);
+  --sidebar-bg: linear-gradient(180deg, #17263c 0%, #121f32 100%);
+  --tabbar-bg: linear-gradient(180deg, #1a2a43 0%, #15243a 100%);
+  --button-bg: linear-gradient(180deg, #233754 0%, #1a2a42 100%);
+  --input-bg: rgba(20, 34, 55, 0.92);
+}
+
+body {
+  background: radial-gradient(circle at 20% 0%, var(--bg-primary2) 0%, var(--bg-primary) 52%, var(--bg-primary) 100%);
+  color: var(--text-primary);
+}
+
+.app-container,
+.main-area,
+.windows-container {
+  background: transparent;
+}
+
+thead .MuiTableHead-root {
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+

@@ -1,0 +1,78 @@
+/* =============================================================
+   scrollbar.css - 전체 스크롤바 스타일 한곳에서 관리
+   ✏️  여기 한 파일만 수정하면 전체 스크롤바가 바뀝니다.
+   ============================================================= */
+
+/* ── 스크롤바 CSS 변수 ─────────────────────────────────────── */
+:root {
+  --sb-size:        10px;       /* 세로 스크롤바 너비 */
+  --sb-thumb-bg:    linear-gradient(180deg, #b2c8ea 0%, #92aedb 100%);
+  --sb-thumb-hover: linear-gradient(180deg, #9db8e5 0%, #7f9fd2 100%);
+  --sb-border:      1px solid #7f9fd2;
+  --sb-radius:      999px;
+}
+
+/* ── 전역 Firefox 스크롤바 (CSS 표준) ──────────────────────── */
+#root {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+/* ── 전체 요소 스크롤바 (전역 적용) ──────────────────────── */
+*::-webkit-scrollbar {
+  width: var(--sb-size);
+  height: var(--sb-size);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-bg);
+  border: var(--sb-border);
+  border-radius: var(--sb-radius);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--sb-thumb-hover);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #92aedb transparent;
+}
+
+/* ── 탭바 스크롤바 ─────────────────────────────────────────── */
+.tabbar-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tabbar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tabbar-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #b2c8ea 0%, #92aedb 100%);
+  border: var(--sb-border);
+  border-radius: 4px;
+}
+
+.tabbar-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #9db8e5 0%, #7f9fd2 100%);
+}
+
+/* ── 코드 에디터(pre) 스크롤바 ─────────────────────────────── */
+pre::-webkit-scrollbar {
+  background: transparent;
+  width: 10px;
+}
+
+pre::-webkit-scrollbar-thumb {
+  background: #999;
+}
